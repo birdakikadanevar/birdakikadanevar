@@ -251,31 +251,42 @@
 
 <script>
 /* ==========================================================
-   GOOGLE ANALYTICS 4 + ÇEREZ İZNİ
-   Kurulum: GA4 ölçüm kimliğini G-XXXXXXXXXX alanına yazın.
-   Google Analytics yalnızca ziyaretçi izin verirse yüklenir.
+   GOOGLE TAG MANAGER + GOOGLE ANALYTICS 4 + ÇEREZ İZNİ
+   GTM kapsayıcı kimliği: GTM-M66CN3D9
+   Google etiketleri yalnızca ziyaretçi analitik izni verirse yüklenir.
    ========================================================== */
 (function () {
-  const GA4_ID = "G-XXXXXXXXXX"; // GA4 > Yönetici > Veri akışları > Ölçüm Kimliği
+  const GTM_ID = "GTM-M66CN3D9";
+  const GA4_ID = "G-XXXXXXXXXX"; // İstersen doğrudan GA4 kullanacaksan gerçek ölçüm kimliğini gir.
   const consentKey = "bdnv_analytics_consent";
   const banner = document.getElementById("analytics-consent");
 
   function loadAnalytics() {
-    if (!/^G-[A-Z0-9]+$/.test(GA4_ID) || GA4_ID === "G-XXXXXXXXXX") {
-      console.info("GA4 henüz kurulmadı: GA4_ID alanına gerçek ölçüm kimliğini ekleyin.");
-      return;
+    // Google Tag Manager: kullanıcı analitik izni verdikten sonra yüklenir.
+    if (!window.__bdnvGtmLoaded) {
+      window.__bdnvGtmLoaded = true;
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+      const gtmScript = document.createElement("script");
+      gtmScript.async = true;
+      gtmScript.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(GTM_ID);
+      document.head.appendChild(gtmScript);
     }
+
+    // İsteğe bağlı doğrudan GA4 kurulumu. GA4, GTM içinde de kurulursa
+    // çift sayım olmaması için bu alana gerçek GA4 kimliği yazmayın.
+    if (!/^G-[A-Z0-9]+$/.test(GA4_ID) || GA4_ID === "G-XXXXXXXXXX") return;
     if (window.__bdnvGaLoaded) return;
     window.__bdnvGaLoaded = true;
     window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
+    function gtag() { window.dataLayer.push(arguments); }
     window.gtag = gtag;
     gtag("js", new Date());
     gtag("config", GA4_ID, { anonymize_ip: true });
-    const script = document.createElement("script");
-    script.async = true;
-    script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA4_ID);
-    document.head.appendChild(script);
+    const gaScript = document.createElement("script");
+    gaScript.async = true;
+    gaScript.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA4_ID);
+    document.head.appendChild(gaScript);
   }
 
   function saveChoice(choice) {
