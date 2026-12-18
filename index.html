@@ -103,6 +103,92 @@
 #analytics-consent .accept{background:#ffd23f;color:#1d1a2f}
 #analytics-consent .reject{background:#fff;color:#1d1a2f}
 
+
+
+  /* Motion system: smooth, colorful and lightweight */
+  :root{scroll-padding-top:88px}
+  html{scroll-behavior:smooth;scrollbar-gutter:stable}
+  body{background-image:radial-gradient(circle at 8% 18%,rgba(255,79,139,.09),transparent 26%),radial-gradient(circle at 92% 34%,rgba(123,92,255,.10),transparent 25%)}
+  header{background:rgba(255,248,236,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:box-shadow .3s ease,border-color .3s ease}
+  header.scrolled{box-shadow:0 8px 28px rgba(29,26,47,.10);border-bottom-color:rgba(29,26,47,.7)}
+  .nav ul a{position:relative;transition:color .25s ease}
+  .nav ul a:after{content:"";position:absolute;left:0;right:100%;bottom:-5px;height:3px;border-radius:9px;background:linear-gradient(90deg,var(--pink),var(--purple),var(--blue));transition:right .28s ease}
+  .nav ul a:hover:after{right:0}
+  .hero{position:relative;isolation:isolate}
+  .hero:before,.hero:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(2px);pointer-events:none;animation:ambientFloat 9s ease-in-out infinite}
+  .hero:before{width:150px;height:150px;right:4%;top:8%;background:radial-gradient(circle,rgba(255,210,63,.34),rgba(255,210,63,0) 70%)}
+  .hero:after{width:190px;height:190px;left:-5%;bottom:0;background:radial-gradient(circle,rgba(59,206,172,.22),rgba(59,206,172,0) 70%);animation-delay:-4s}
+  @keyframes ambientFloat{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(10px,-18px,0) scale(1.08)}}
+  .hero h1{animation:heroRise .8s cubic-bezier(.2,.8,.2,1) both}
+  .hero p{animation:heroRise .8s .12s cubic-bezier(.2,.8,.2,1) both}
+  .hero .btns{animation:heroRise .8s .22s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes heroRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+  .hero h1 .hl{background:linear-gradient(100deg,#ffe36e,#ffc3dc,#c9bdff);background-size:200% 100%;animation:highlightFlow 5s ease-in-out infinite alternate}
+  @keyframes highlightFlow{to{background-position:100% 0}}
+  .btn{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,filter .28s ease;position:relative;overflow:hidden}
+  .btn:before{content:"";position:absolute;inset:-2px;transform:translateX(-120%) skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);transition:transform .65s ease}
+  .btn:hover:before{transform:translateX(120%) skewX(-18deg)}
+  .btn:hover{transform:translateY(-4px) scale(1.025);filter:saturate(1.12);box-shadow:7px 8px 0 var(--ink)}
+  .timer{filter:drop-shadow(0 18px 24px rgba(123,92,255,.12));animation:timerEnter 1s .15s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes timerEnter{from{opacity:0;transform:scale(.86) rotate(-8deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+  .timer .prog{filter:drop-shadow(0 0 7px rgba(255,79,139,.4));transition:stroke-dashoffset .7s linear}
+  .float{font-size:0;display:grid;place-items:center;width:54px;height:54px;border-radius:18px;background:linear-gradient(145deg,#fff,#fff4fb);box-shadow:0 10px 24px rgba(29,26,47,.12);animation:iconBob 3.2s ease-in-out infinite}
+  .float svg{width:30px;height:30px;overflow:visible}
+  @keyframes iconBob{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-13px) rotate(7deg)}}
+  section{position:relative}
+  section h2{display:flex;align-items:center;gap:12px}
+  .heading-icon{width:48px;height:48px;flex:0 0 48px;display:inline-grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,#fff,#f5edff);box-shadow:0 8px 20px rgba(123,92,255,.13);animation:iconBob 4s ease-in-out infinite}
+  .heading-icon svg{width:28px;height:28px}
+  .card{position:relative;transform:translateZ(0);transition:transform .42s cubic-bezier(.2,.8,.2,1),box-shadow .42s ease,border-color .3s ease}
+  .card:after{content:"";position:absolute;inset:0;border-radius:19px;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.32),transparent 42%);opacity:0;transition:opacity .35s ease}
+  .card:hover{transform:translateY(-10px) rotate(-.6deg) scale(1.018);box-shadow:10px 14px 0 var(--ink)}
+  .card:hover:after{opacity:1}
+  .card .frame{overflow:hidden}
+  .card .frame:before{content:"";position:absolute;inset:-45%;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.22) 50%,transparent 62%);transform:translateX(-55%) rotate(12deg);transition:transform .8s ease;pointer-events:none;z-index:1}
+  .card:hover .frame:before{transform:translateX(55%) rotate(12deg)}
+  .card .frame .emoji{display:none}
+  .animated-icon{width:88px;height:88px;display:grid;place-items:center;border-radius:28px;background:rgba(255,255,255,.72);box-shadow:0 14px 30px rgba(29,26,47,.12);animation:iconPop .7s cubic-bezier(.2,.8,.2,1) both,iconBob 4s ease-in-out infinite}
+  .animated-icon svg{width:54px;height:54px;overflow:visible}
+  @keyframes iconPop{from{opacity:0;transform:scale(.65) rotate(-14deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+  .card:hover .animated-icon{animation:iconBob 1.8s ease-in-out infinite;box-shadow:0 18px 34px rgba(29,26,47,.18)}
+  .card .frame .soon{position:relative;z-index:2;box-shadow:0 5px 12px rgba(29,26,47,.16);letter-spacing:.2px}
+  .step{position:relative;overflow:hidden;transition:transform .35s ease,box-shadow .35s ease}
+  .step:after{content:"";position:absolute;width:120px;height:120px;right:-45px;top:-48px;border-radius:50%;background:rgba(255,255,255,.35);transition:transform .5s ease}
+  .step:hover{transform:translateY(-8px) rotate(.5deg);box-shadow:0 14px 28px rgba(29,26,47,.10)}
+  .step:hover:after{transform:scale(1.5)}
+  .step .big{font-size:0;width:64px;height:64px;display:grid;place-items:center;border-radius:20px;background:rgba(255,255,255,.72);box-shadow:0 8px 18px rgba(29,26,47,.08);animation:iconBob 4s ease-in-out infinite}
+  .step .big svg{width:36px;height:36px}
+  .follow{position:relative;overflow:hidden;transition:transform .35s ease,box-shadow .35s ease}
+  .follow:hover{transform:translateY(-4px);box-shadow:10px 12px 0 var(--ink)}
+  .follow:before{content:"";position:absolute;width:230px;height:230px;right:-80px;top:-120px;border-radius:50%;background:rgba(255,255,255,.22);pointer-events:none}
+  .language-switch .lang-btn{transition:transform .22s ease,background .22s ease,box-shadow .22s ease}
+  .language-switch .lang-btn:hover{transform:translateY(-2px)}
+  .reveal{opacity:0;transform:translateY(28px) scale(.985);transition:opacity .75s cubic-bezier(.2,.8,.2,1),transform .75s cubic-bezier(.2,.8,.2,1)}
+  .reveal.is-visible{opacity:1;transform:translateY(0) scale(1)}
+  .card.reveal:nth-child(2),.step.reveal:nth-child(2){transition-delay:.08s}
+  .card.reveal:nth-child(3),.step.reveal:nth-child(3){transition-delay:.16s}
+  .card.reveal:nth-child(4){transition-delay:.24s}
+  .scroll-progress{position:fixed;left:0;top:0;height:4px;width:100%;z-index:1000;pointer-events:none;background:transparent}
+  .scroll-progress span{display:block;width:100%;height:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--pink),var(--orange),var(--yellow),var(--blue),var(--purple));box-shadow:0 0 10px rgba(123,92,255,.25)}
+  @media(max-width:700px){.hero{padding-top:48px;gap:26px}.card:hover{transform:translateY(-5px) scale(1.01)}.float{width:44px;height:44px;border-radius:15px}.float svg{width:25px;height:25px}.heading-icon{width:42px;height:42px;flex-basis:42px}.heading-icon svg{width:24px;height:24px}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+
+  /* Kaçırma başlığını ikonuyla birlikte tam ortaya hizala */
+  #takip .follow h2{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    width:100%;
+    text-align:center;
+  }
+  #takip .follow h2 .heading-icon{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    flex:0 0 auto;
+  }
 </style>
 
 <!-- SEO temel ayarlar -->
@@ -171,7 +257,7 @@
   </div>
 
   <div class="timer" aria-hidden="true">
-    <span class="float f1">&#x1F3AC;</span><span class="float f2">&#x26A1;</span><span class="float f3">&#x1F929;</span>
+    <span class="float f1"><svg viewBox="0 0 24 24" fill="none" stroke="#ff4f8b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.8c0-1.1 1.2-1.8 2.2-1.2l9.1 5.2a2.5 2.5 0 0 1 0 4.4l-9.1 5.2A1.5 1.5 0 0 1 8 18.2z"/></svg></span><span class="float f2"><svg viewBox="0 0 24 24" fill="none" stroke="#ff9b42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-3 8h7l-6 12 1-9H5l8-11z"/></svg></span><span class="float f3"><svg viewBox="0 0 24 24" fill="none" stroke="#7b5cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span>
     <svg viewBox="0 0 200 200">
       <circle class="track" cx="100" cy="100" r="95"/>
       <circle class="prog" id="prog" cx="100" cy="100" r="95"/>
@@ -181,24 +267,24 @@
 </div>
 
 <section id="videolar">
-  <h2>&#x1F3A5; Videolar</h2>
+  <h2><span class="heading-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#ff4f8b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg></span>Videolar</h2>
   <p class="sub">Bir dakikal&#x131;k e&#x11F;lence, tek t&#x131;kla burada.</p>
   <div class="grid" id="grid"></div>
 </section>
 
 <section id="nasil">
-  <h2>&#x1F914; Nas&#x131;l &#xE7;al&#x131;&#x15F;&#x131;yor?</h2>
+  <h2><span class="heading-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#7b5cff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 0 0-5.8-1A3.5 3.5 0 0 0 4 10a4 4 0 0 0 1 7.7A3.5 3.5 0 0 0 12 19zm0 0a3 3 0 0 1 5.8-1A3.5 3.5 0 0 1 20 10a4 4 0 0 1-1 7.7A3.5 3.5 0 0 1 12 19zM12 5v14"/></svg></span>Nas&#x131;l &#xE7;al&#x131;&#x15F;&#x131;yor?</h2>
   <p class="sub">Form&#xFC;l basit:</p>
   <div class="how">
-    <div class="step" style="--c:#ffe1ec"><div class="big">&#x1F4A1;</div><h3>Bir konu</h3><p>Merak etti&#x11F;in, e&#x11F;lenceli ya da tuhaf bir &#x15F;ey.</p></div>
-    <div class="step" style="--c:#e3fbf4"><div class="big">&#x23F1;&#xFE0F;</div><h3>60 saniye</h3><p>Ne fazla ne eksik, tam bir dakika.</p></div>
-    <div class="step" style="--c:#ece6ff"><div class="big">&#x1F389;</div><h3>Bol e&#x11F;lence</h3><p>&#xD6;&#x11F;ren, g&#xFC;l, payla&#x15F;. Sonra bir sonrakine ge&#xE7;!</p></div>
+    <div class="step" style="--c:#ffe1ec"><div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="#ff9b42" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6m-5 3h4m-2-19a7 7 0 0 0-4 12.7c.8.6 1 1.3 1 2.3h6c0-1 .2-1.7 1-2.3A7 7 0 0 0 12 2z"/></svg></div><h3>Bir konu</h3><p>Merak etti&#x11F;in, e&#x11F;lenceli ya da tuhaf bir &#x15F;ey.</p></div>
+    <div class="step" style="--c:#e3fbf4"><div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="#22bfa8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div><h3>60 saniye</h3><p>Ne fazla ne eksik, tam bir dakika.</p></div>
+    <div class="step" style="--c:#ece6ff"><div class="big"><svg viewBox="0 0 24 24" fill="none" stroke="#7b5cff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m4 20 5-13 4 4 7-3-5 13zM4 4l1 2m14 9 2 1M14 2l-.5 2"/></svg></div><h3>Bol e&#x11F;lence</h3><p>&#xD6;&#x11F;ren, g&#xFC;l, payla&#x15F;. Sonra bir sonrakine ge&#xE7;!</p></div>
   </div>
 </section>
 
 <section id="takip">
   <div class="follow">
-    <h2>Ka&#xE7;&#x131;rma! &#x1F514;</h2>
+    <h2><span class="heading-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#ff4f8b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></svg></span>Ka&#xE7;&#x131;rma!</h2>
     <p class="sub" style="margin-bottom:0">Yeni videolar geldik&#xE7;e ilk sen izle.</p>
     <div class="btns">
       <a class="btn yt" href="https://www.youtube.com/channel/UC7vC-phOq0wo9rFBayitj4w?sub_confirmation=1" target="_blank" rel="noopener">YouTube'da abone ol</a>
@@ -226,11 +312,31 @@
      youtube: YouTube video ID'si (\u00F6rn. youtube.com/shorts/ABC123 -> "ABC123")
      Bo\u015F b\u0131rak\u0131rsan kart "Yak\u0131nda" olarak g\u00F6r\u00FCn\u00FCr.
      ========================================================= */
+
+  window.bdnvIcon = function(name, cls='') {
+    const paths = {
+      play:'<path d="M8 5.8c0-1.1 1.2-1.8 2.2-1.2l9.1 5.2a2.5 2.5 0 0 1 0 4.4l-9.1 5.2A1.5 1.5 0 0 1 8 18.2z"/>',
+      flask:'<path d="M9 3h6M10 3v6l-5.2 9.1A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.9L14 9V3"/><path d="M7.5 15h9"/>',
+      landmark:'<path d="m3 9 9-6 9 6M5 10h14M6 10v9m4-9v9m4-9v9m4-9v9M4 21h16"/>',
+      sparkle:'<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l1 2.5 2.5 1-2.5 1L19 22l-1-2.5-2.5-1 2.5-1z"/>',
+      bulb:'<path d="M9 18h6m-5 3h4m-2-19a7 7 0 0 0-4 12.7c.8.6 1 1.3 1 2.3h6c0-1 .2-1.7 1-2.3A7 7 0 0 0 12 2z"/>',
+      clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+      party:'<path d="m4 20 5-13 4 4 7-3-5 13zM4 4l1 2m14 9 2 1M14 2l-.5 2"/><path d="m9 7 4 4"/>',
+      bell:'<path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/>',
+      brain:'<path d="M12 5a3 3 0 0 0-5.8-1A3.5 3.5 0 0 0 4 10a4 4 0 0 0 1 7.7A3.5 3.5 0 0 0 12 19zm0 0a3 3 0 0 1 5.8-1A3.5 3.5 0 0 1 20 10a4 4 0 0 1-1 7.7A3.5 3.5 0 0 1 12 19zM12 5v14"/>',
+      video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/>',
+      zap:'<path d="m13 2-3 8h7l-6 12 1-9H5l8-11z"/>'
+    };
+    const palette={play:['#ff4f8b','#ff9a62'],flask:['#27c6b4','#7b5cff'],landmark:['#ff9b42','#ff4f8b'],sparkle:['#7b5cff','#ff4f8b'],bulb:['#ffb52e','#ff6b9b'],clock:['#22bfa8','#4b8cff'],party:['#ff4f8b','#ffb52e'],bell:['#7b5cff','#ff4f8b'],brain:['#ff8a3d','#7b5cff'],video:['#ff4f8b','#7b5cff'],zap:['#ffb52e','#ff6b4a']};
+    const c=palette[name]||palette.sparkle, uid='g'+Math.random().toString(36).slice(2,8);
+    return '<span class="'+cls+'"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="url(#'+uid+')" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="'+uid+'" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient></defs>'+paths[name||'sparkle']+'</svg></span>';
+  };
+
   const videolar = [
-    { baslik: "\u0130lk video \u00E7ok yak\u0131nda!", etiket: "E\u011Flence", youtube: "", emoji: "\uD83C\uDFAC", renk: "#ffd23f" },
-    { baslik: "Bir dakikada bilim",     etiket: "Bilim",   youtube: "", emoji: "\uD83E\uDDEA", renk: "#3bceac" },
-    { baslik: "Bir dakikada tarih",     etiket: "Tarih",   youtube: "", emoji: "\uD83C\uDFDB\uFE0F", renk: "#ff8a3d" },
-    { baslik: "Bir dakikada tuhaf bilgiler", etiket: "Tuhaf ama ger\u00E7ek", youtube: "", emoji: "\uD83E\uDD2F", renk: "#ff4f8b" },
+    { baslik: "\u0130lk video \u00E7ok yak\u0131nda!", etiket: "E\u011Flence", youtube: "", renk: "#ffd23f" },
+    { baslik: "Bir dakikada bilim",     etiket: "Bilim",   youtube: "", renk: "#3bceac" },
+    { baslik: "Bir dakikada tarih",     etiket: "Tarih",   youtube: "", renk: "#ff8a3d" },
+    { baslik: "Bir dakikada tuhaf bilgiler", etiket: "Tuhaf ama ger\u00E7ek", youtube: "", renk: "#ff4f8b" },
   ];
 
   window.videolar = videolar;
@@ -240,7 +346,7 @@
     card.className = 'card';
     const frame = v.youtube
       ? `<div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/${v.youtube}" title="${v.baslik}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`
-      : `<div class="frame" style="--c:${v.renk}"><div class="emoji">${v.emoji}</div><div class="soon">Yak\u0131nda</div></div>`;
+      : `<div class="frame" style="--c:${v.renk}">${window.bdnvIcon(["play","flask","landmark","sparkle"][videolar.indexOf(v)]||"sparkle","animated-icon")}<div class="soon">Yak\u0131nda</div></div>`;
     card.innerHTML = frame + `<div class="info"><h3>${v.baslik}</h3><span class="tag">${v.etiket}</span></div>`;
     grid.appendChild(card);
   });
@@ -350,18 +456,18 @@
       description: 'Bilimden tarihe, eğlenceli ve şaşırtıcı konuları bir dakikada keşfet. Kısa videolarla her şeyi 1 dakikada öğren.',
       navVideos: 'Videolar', navHow: 'Nasıl?', navFollow: 'Takip et',
       heroTitle: 'Her şey <span class="hl">1 dakikada</span> anlatılır!',
-      heroText: 'Kısa, eğlenceli ve tam kıvamında videolar. Sıkılmaya vakit yok, saat çalışıyor ⏱️',
-      seconds: 'saniye', videosTitle: '🎬 Videolar', videosSub: 'Bir dakikalık eğlence, tek tıkla burada.',
-      howTitle: '🤔 Nasıl çalışıyor?', howSub: 'Formül basit:',
+      heroText: 'Kısa, eğlenceli ve tam kıvamında videolar. Sıkılmaya vakit yok, saat çalışıyor.',
+      seconds: 'saniye', videosTitle: 'Videolar', videosSub: 'Bir dakikalık eğlence, tek tıkla burada.',
+      howTitle: 'Nasıl çalışıyor?', howSub: 'Formül basit:',
       step1Title: 'Bir konu', step1Text: 'Merak ettiğin, eğlenceli ya da tuhaf bir şey.',
       step2Title: '60 saniye', step2Text: 'Ne fazla ne eksik, tam bir dakika.',
       step3Title: 'Bol eğlence', step3Text: 'Öğren, gül, paylaş. Sonra bir sonrakine geç!',
-      followTitle: 'Kaçırma! 🔔', followText: 'Yeni videolar geldikçe ilk sen izle.',
+      followTitle: 'Kaçırma!', followText: 'Yeni videolar geldikçe ilk sen izle.',
       youtubeSubscribe: "YouTube'da abone ol", instagramFollow: "Instagram'da takip et",
       cookieLabel: 'Çerez tercihleri', cookieTitle: 'Gizlilik tercihin',
       cookieText: 'Site kullanımını anlamak ve iyileştirmek için Google Analytics ölçüm çerezlerini kullanabiliriz. İzin vermeden analitik başlatılmaz. Tercihini istediğin zaman değiştirebilirsin.',
       accept: 'Analitiğe izin ver', reject: 'Reddet', soon: 'Yakında',
-      footer: 'birdakikadanevar · Bir dakikada her şey 💛',
+      footer: 'birdakikadanevar · Bir dakikada her şey',
       video: [
         ['İlk video çok yakında!', 'Eğlence'],
         ['Bir dakikada bilim', 'Bilim'],
@@ -374,18 +480,18 @@
       description: 'Discover fun and surprising topics, from science to history, in just one minute. Learn something new with short videos.',
       navVideos: 'Videos', navHow: 'How it works', navFollow: 'Follow us',
       heroTitle: 'Everything explained <span class="hl">in 1 minute</span>!',
-      heroText: 'Short, fun videos that hit just right. No time to get bored — the clock is ticking! ⏱️',
-      seconds: 'seconds', videosTitle: '🎬 Videos', videosSub: 'One minute of fun, just one click away.',
-      howTitle: '🤔 How does it work?', howSub: 'The formula is simple:',
+      heroText: 'Short, fun videos that hit just right. No time to get bored — the clock is ticking.',
+      seconds: 'seconds', videosTitle: 'Videos', videosSub: 'One minute of fun, just one click away.',
+      howTitle: 'How does it work?', howSub: 'The formula is simple:',
       step1Title: 'One topic', step1Text: 'Something curious, fun, or wonderfully weird.',
       step2Title: '60 seconds', step2Text: 'Not too much, not too little — just one minute.',
       step3Title: 'Loads of fun', step3Text: 'Learn, laugh, share. Then move on to the next one!',
-      followTitle: 'Don’t miss out! 🔔', followText: 'Be the first to watch when new videos arrive.',
+      followTitle: 'Don’t miss out!', followText: 'Be the first to watch when new videos arrive.',
       youtubeSubscribe: 'Subscribe on YouTube', instagramFollow: 'Follow on Instagram',
       cookieLabel: 'Cookie preferences', cookieTitle: 'Your privacy choices',
       cookieText: 'We may use Google Analytics cookies to understand and improve how the site is used. Analytics will not start unless you give consent. You can change your choice at any time.',
       accept: 'Allow analytics', reject: 'Decline', soon: 'Coming soon',
-      footer: 'birdakikadanevar · Everything in a minute 💛',
+      footer: 'birdakikadanevar · Everything in a minute',
       video: [
         ['First video coming soon!', 'Entertainment'],
         ['Science in a minute', 'Science'],
@@ -414,13 +520,13 @@
     const heroTitle = $('.hero h1'); if (heroTitle) heroTitle.innerHTML = t.heroTitle;
     setText('.hero > div:first-child > p', t.heroText);
     setText('.timer .num small', t.seconds);
-    setText('#videolar h2', t.videosTitle); setText('#videolar .sub', t.videosSub);
-    setText('#nasil h2', t.howTitle); setText('#nasil .sub', t.howSub);
+    const vh = $('#videolar h2'); if (vh) vh.innerHTML = '<span class="heading-icon">' + window.bdnvIcon('video') + '</span>' + t.videosTitle; setText('#videolar .sub', t.videosSub);
+    const hh = $('#nasil h2'); if (hh) hh.innerHTML = '<span class="heading-icon">' + window.bdnvIcon('brain') + '</span>' + t.howTitle; setText('#nasil .sub', t.howSub);
     const steps = document.querySelectorAll('.how .step');
     [[t.step1Title,t.step1Text],[t.step2Title,t.step2Text],[t.step3Title,t.step3Text]].forEach((v,i)=>{
       if (steps[i]) { const h=steps[i].querySelector('h3'), p=steps[i].querySelector('p'); if(h)h.textContent=v[0]; if(p)p.textContent=v[1]; }
     });
-    setText('.follow h2', t.followTitle); setText('.follow > p', t.followText);
+    const fh = $('.follow h2'); if (fh) fh.innerHTML = '<span class="heading-icon">' + window.bdnvIcon('bell') + '</span>' + t.followTitle; setText('.follow > p', t.followText);
     const followLinks = document.querySelectorAll('.follow .btns a');
     if (followLinks[0]) followLinks[0].textContent = t.youtubeSubscribe;
     if (followLinks[1]) followLinks[1].textContent = t.instagramFollow;
@@ -442,7 +548,7 @@
         const card = document.createElement('div'); card.className = 'card';
         const frame = original.youtube
           ? '<div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(original.youtube) + '" title="' + v[0].replace(/"/g,'&quot;') + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>'
-          : '<div class="frame" style="--c:' + (original.renk || '#ffd23f') + '"><div class="emoji">' + (original.emoji || '🎬') + '</div><div class="soon">' + t.soon + '</div></div>';
+          : '<div class="frame" style="--c:' + (original.renk || '#ffd23f') + '">' + window.bdnvIcon(['play','flask','landmark','sparkle'][i] || 'sparkle','animated-icon') + '<div class="soon">' + t.soon + '</div></div>';
         card.innerHTML = frame + '<div class="info"><h3></h3><span class="tag"></span></div>';
         card.querySelector('h3').textContent = v[0]; card.querySelector('.tag').textContent = v[1];
         grid.appendChild(card);
@@ -462,5 +568,31 @@
 })();
 </script>
 
+
+<script>
+/* Scroll reveal + scroll progress + header polish */
+(function(){
+  const bar=document.createElement('div');bar.className='scroll-progress';bar.innerHTML='<span></span>';document.body.appendChild(bar);
+  const fill=bar.firstElementChild;let queued=false;
+  function update(){
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    fill.style.transform='scaleX('+(max>0?window.scrollY/max:0)+')';
+    document.querySelector('header')?.classList.toggle('scrolled',window.scrollY>12);
+    queued=false;
+  }
+  window.addEventListener('scroll',()=>{if(!queued){requestAnimationFrame(update);queued=true;}},{passive:true});update();
+  const targets=document.querySelectorAll('section, .card, .step, .follow');
+  targets.forEach(el=>el.classList.add('reveal'));
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(entry.isIntersecting){entry.target.classList.add('is-visible');io.unobserve(entry.target);}
+    }),{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+    targets.forEach(el=>io.observe(el));
+  }else targets.forEach(el=>el.classList.add('is-visible'));
+})();
+</script>
+
 </body>
 </html>
+
+
