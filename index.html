@@ -50,7 +50,17 @@
   .timer .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700}
   .timer .num b{font-size:4.5rem;line-height:1}
   .timer .num small{font-size:1rem;opacity:.7}
-  .float{position:absolute;font-size:2.2rem;animation:bob 3s ease-in-out infinite}
+  .float{position:absolute;width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:#fff;box-shadow:0 7px 18px #24203822;animation:bob 3s ease-in-out infinite}
+  .float svg,.ui-icon{width:1em;height:1em;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .float svg{font-size:1.65rem}
+  .f1{color:#ff4f8b}.f2{color:#7b61ff}.f3{color:#12b886}
+  h2 .ui-icon{font-size:1.05em;color:#ff4f8b;margin-right:7px;filter:drop-shadow(2px 2px 0 #ffd23f)}
+  .follow h2 .ui-icon{color:#087f8c;filter:drop-shadow(2px 2px 0 #b8eee5)}
+  h2 .how-icon{width:1.15em;height:1.15em;display:inline-block;vertical-align:middle;margin-right:8px;filter:drop-shadow(2px 3px 0 #ffd23f)}
+  .card .frame .ui-icon{font-size:4rem;width:1em;height:1em;box-sizing:content-box;padding:20px;color:#fff;background:linear-gradient(145deg,#ffffff55,#ffffff22);border:2px solid #ffffff99;border-radius:30px;filter:drop-shadow(0 8px 8px #39234b33);stroke-width:1.8}
+  .step .big{font-size:2.6rem;line-height:1;width:76px;height:76px;display:grid;place-items:center;border-radius:24px;background:linear-gradient(145deg,#fff,#ffffffa8);box-shadow:0 6px 0 #211d3520}
+  .step:nth-child(1) .big{color:#f04483}.step:nth-child(2) .big{color:#079b83}.step:nth-child(3) .big{color:#7554e8}
+  .step .big .ui-icon{filter:drop-shadow(1px 2px 0 #ffffff)}
   .f1{top:-6%;left:-4%}.f2{bottom:0;right:-6%;animation-delay:1s}.f3{top:10%;right:-10%;animation-delay:2s}
   @keyframes bob{50%{transform:translateY(-12px) rotate(8deg)}}
 
@@ -65,7 +75,7 @@
   .card:hover{transform:rotate(-1deg) scale(1.02)}
   .card .frame{aspect-ratio:9/16;background:var(--c,var(--yellow));display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;position:relative}
   .card .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  .card .frame .emoji{font-size:4rem}
+  
   .card .frame .soon{font-weight:700;background:var(--ink);color:#fff;padding:4px 12px;border-radius:999px;font-size:.9rem}
   .card .info{padding:14px 16px}
   .card .info h3{font-size:1.15rem}
@@ -81,12 +91,94 @@
 
   footer{text-align:center;padding:40px 20px;font-weight:600;opacity:.7}
 
+  /* Smooth, playful motion */
+  html{scroll-behavior:smooth;scroll-padding-top:88px}
+  header{background:rgba(255,248,236,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:box-shadow .35s ease}
+  header:hover{box-shadow:0 8px 24px rgba(29,26,47,.07)}
+  .nav ul a{position:relative;transition:color .25s ease}
+  .nav ul a::after{content:"";position:absolute;left:0;right:100%;bottom:-5px;height:3px;border-radius:4px;background:currentColor;transition:right .3s cubic-bezier(.2,.8,.2,1)}
+  .nav ul a:hover::after{right:0}
+  .hero>div:first-child{animation:heroIn .85s cubic-bezier(.2,.8,.2,1) both}
+  .timer{animation:timerIn 1s .12s cubic-bezier(.2,.8,.2,1) both}
+  .hero h1 .hl{animation:highlightIn .8s .35s both;transform-origin:center}
+  .btn{transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,filter .28s ease}
+  .btn:hover{transform:translate(-3px,-4px) scale(1.025);box-shadow:7px 8px 0 var(--ink);filter:saturate(1.12)}
+  .btn:active{transform:translate(1px,1px) scale(.985);box-shadow:2px 2px 0 var(--ink)}
+  .timer .num b{animation:numberPulse 2.8s ease-in-out infinite}
+  .timer .prog{transition:stroke-dashoffset .85s cubic-bezier(.4,0,.2,1)}
+  section h2{transition:transform .5s ease}
+  .card{transform:translateY(0);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s ease}
+  .card:hover{transform:translateY(-9px) rotate(-.6deg) scale(1.015);box-shadow:9px 13px 0 var(--ink)}
+  .card .frame{overflow:hidden}
+  .card .frame::after{content:"";position:absolute;inset:-60% auto -60% -70%;width:38%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.24),transparent);transition:left .75s ease;pointer-events:none}
+  .card:hover .frame::after{left:140%}
+  .card .frame .ui-icon{transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .45s ease}
+  .card:hover .frame .ui-icon{transform:translateY(-6px) rotate(-5deg) scale(1.08);filter:drop-shadow(0 12px 12px #39234b44)}
+  .step{transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s ease}
+  .step:hover{transform:translateY(-8px) rotate(-.7deg);box-shadow:0 14px 28px rgba(29,26,47,.1)}
+  .step .big{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+  .step:hover .big{transform:rotate(-8deg) scale(1.08)}
+  .follow{transition:transform .4s ease,box-shadow .4s ease}
+  .follow:hover{transform:translateY(-4px);box-shadow:8px 13px 0 var(--ink)}
+  .reveal{opacity:0;transform:translate3d(0,34px,0);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform}
+  .reveal.from-left{transform:translate3d(-38px,12px,0)}
+  .reveal.from-right{transform:translate3d(38px,12px,0)}
+  .reveal.is-visible{opacity:1;transform:translate3d(0,0,0);will-change:auto}
+  .reveal[data-delay="1"]{transition-delay:.1s}.reveal[data-delay="2"]{transition-delay:.2s}.reveal[data-delay="3"]{transition-delay:.3s}.reveal[data-delay="4"]{transition-delay:.4s}
+  @keyframes heroIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes timerIn{from{opacity:0;transform:scale(.88) rotate(-7deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+  @keyframes highlightIn{from{opacity:0;transform:rotate(-7deg) scale(.88)}to{opacity:1;transform:rotate(-2deg) scale(1)}}
+  @keyframes numberPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+  }
+
   @media (max-width:760px){
     .hero{grid-template-columns:1fr;text-align:center;padding-top:40px}
     .hero p{margin-left:auto;margin-right:auto}
     .btns{justify-content:center}
     .nav ul{display:none}
   }
+
+
+  /* Enerjik, renkli ikon dili */
+  .ui-icon,.how-icon{overflow:visible}
+  h2 .ui-icon{
+    box-sizing:content-box;padding:10px;border-radius:17px;color:#fff!important;
+    background:linear-gradient(135deg,#ff8a3d 0%,#ff4f8b 48%,#8b5cf6 100%);
+    box-shadow:0 7px 0 #251f3a18,0 10px 24px #ff5b9140;
+    filter:none!important;animation:iconPop 3.2s ease-in-out infinite;
+  }
+  #videolar h2 .ui-icon{background:linear-gradient(135deg,#28c7d9,#4778f5 55%,#8b5cf6)}
+  #takip h2 .ui-icon{background:linear-gradient(135deg,#ffb52e,#ff6b45 52%,#ff4f8b);color:#fff!important;box-shadow:0 7px 0 #251f3a18,0 10px 24px #ff9b4540}
+  h2 .how-icon{width:1.35em;height:1.35em;padding:7px;box-sizing:content-box;border-radius:17px;background:linear-gradient(135deg,#35c9a5,#27b8d8 48%,#6c6df5);box-shadow:0 7px 0 #251f3a18,0 10px 24px #35c9a555;filter:none!important;animation:iconPop 3.4s ease-in-out infinite}
+  .step .big{position:relative;isolation:isolate;border:3px solid #fff;background:linear-gradient(135deg,#ff8a3d,#ff4f8b 52%,#8b5cf6);box-shadow:0 8px 0 #211d3520,0 13px 25px #ff5b9130;animation:badgeFloat 3.5s ease-in-out infinite}
+  .step:nth-child(2) .big{background:linear-gradient(135deg,#24c7bd,#268ee8 55%,#6658df);animation-delay:-1.1s;box-shadow:0 8px 0 #211d3520,0 13px 25px #268ee840}
+  .step:nth-child(3) .big{background:linear-gradient(135deg,#ffc83d,#ff873d 52%,#ff4f8b);animation-delay:-2.2s;box-shadow:0 8px 0 #211d3520,0 13px 25px #ff873d40}
+  .step .big .ui-icon{color:#fff!important;filter:drop-shadow(0 2px 2px #39234b55);stroke-width:2.15}
+  .step .big:after{content:"";position:absolute;z-index:-1;inset:-8px;border:2px dashed #ff9d4d88;border-radius:28px;animation:orbit 12s linear infinite}
+  .step:nth-child(2) .big:after{border-color:#35c9a588;animation-direction:reverse}
+  .step:nth-child(3) .big:after{border-color:#9b83e888}
+  .card .frame .ui-icon{box-sizing:content-box;padding:22px;color:#fff;background:linear-gradient(135deg,#ff9d3d 0%,#ff4f8b 48%,#7659ee 100%);border:3px solid #ffffffd9;border-radius:32px;box-shadow:0 12px 28px #251f3a38, inset 0 1px 0 #ffffff88;stroke-width:2.1;animation:cardIconDance 4s ease-in-out infinite}
+  .card:nth-child(2) .frame .ui-icon{background:linear-gradient(135deg,#24c7bd,#268ee8 55%,#6658df);animation-delay:-1s}
+  .card:nth-child(3) .frame .ui-icon{background:linear-gradient(135deg,#ffc83d,#ff873d 52%,#ff4f8b);animation-delay:-2s}
+  .card:nth-child(4) .frame .ui-icon{background:linear-gradient(135deg,#ff5b91,#a45bea 55%,#4778f5);animation-delay:-3s}
+  .float{border:2px solid #fff;color:#fff;box-shadow:0 9px 22px #24203830}
+  .float.f1{background:linear-gradient(135deg,#ffb52e,#ff6b45)}
+  .float.f2{background:linear-gradient(135deg,#24c7bd,#268ee8)}
+  .float.f3{background:linear-gradient(135deg,#ff5b91,#8b5cf6)}
+  .float svg{filter:drop-shadow(0 2px 1px #251f3a33);stroke-width:2.2}
+  .card:hover .frame .ui-icon{transform:translateY(-9px) rotate(8deg) scale(1.13);filter:drop-shadow(0 15px 16px #39234b66)}
+  .step:hover .big{transform:translateY(-5px) rotate(-7deg) scale(1.1)}
+  @keyframes iconPop{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(3deg)}}
+  @keyframes badgeFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+  @keyframes cardIconDance{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(4deg)}}
+  @keyframes orbit{to{transform:rotate(360deg)}}
+  @media(prefers-reduced-motion:reduce){h2 .ui-icon,h2 .how-icon,.step .big,.step .big:after,.card .frame .ui-icon{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -105,7 +197,7 @@
 <div class="hero">
   <div>
     <h1>Her &#x15F;ey <span class="hl">1 dakikada</span> anlat&#x131;l&#x131;r!</h1>
-    <p>K&#x131;sa, e&#x11F;lenceli ve tam k&#x131;vam&#x131;nda videolar. S&#x131;k&#x131;lmaya vakit yok, saat &#xE7;al&#x131;&#x15F;&#x131;yor &#x23F1;&#xFE0F;</p>
+    <p>K&#x131;sa, e&#x11F;lenceli ve tam k&#x131;vam&#x131;nda videolar. S&#x131;k&#x131;lmaya vakit yok, saat &#xE7;al&#x131;&#x15F;&#x131;yor.</p>
     <div class="btns">
       <a class="btn yt" href="https://www.youtube.com/channel/UC7vC-phOq0wo9rFBayitj4w" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
@@ -119,7 +211,7 @@
   </div>
 
   <div class="timer" aria-hidden="true">
-    <span class="float f1">&#x1F3AC;</span><span class="float f2">&#x26A1;</span><span class="float f3">&#x1F929;</span>
+    <span class="float f1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 3-4 4 3 4-3 4 4 3-2v13H3z"/><path d="M8 11h8M8 15h5"/></svg></span><span class="float f2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-3 9h7L8 22l3-9H4z"/></svg></span><span class="float f3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M8 14c-1.2-1-2-2.5-2-4a6 6 0 1 1 12 0c0 1.5-.8 3-2 4l-1 2H9z"/><path d="M12 2V1M4 10H2m20 0h-2"/></svg></span>
     <svg viewBox="0 0 200 200">
       <circle class="track" cx="100" cy="100" r="95"/>
       <circle class="prog" id="prog" cx="100" cy="100" r="95"/>
@@ -129,24 +221,24 @@
 </div>
 
 <section id="videolar">
-  <h2>&#x1F3A5; Videolar</h2>
+  <h2><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg> Videolar</h2>
   <p class="sub">Bir dakikal&#x131;k e&#x11F;lence, tek t&#x131;kla burada.</p>
   <div class="grid" id="grid"></div>
 </section>
 
 <section id="nasil">
-  <h2>&#x1F914; Nas&#x131;l &#xE7;al&#x131;&#x15F;&#x131;yor?</h2>
+  <h2><svg class="how-icon" viewBox="0 0 36 36" aria-hidden="true"><path d="M9 18h18" stroke="#9b83e8" stroke-width="4" stroke-linecap="round"/><circle cx="9" cy="18" r="7" fill="#ff5b91"/><circle cx="18" cy="18" r="7" fill="#ffc83d"/><circle cx="27" cy="18" r="7" fill="#35c9a5"/><path d="m7 18 1.5 1.5L11 16m4 2 1.5 1.5L20 15m4 3 1.5 1.5L29 15" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Nas&#x131;l &#xE7;al&#x131;&#x15F;&#x131;yor?</h2>
   <p class="sub">Form&#xFC;l basit:</p>
   <div class="how">
-    <div class="step" style="--c:#ffe1ec"><div class="big">&#x1F4A1;</div><h3>Bir konu</h3><p>Merak etti&#x11F;in, e&#x11F;lenceli ya da tuhaf bir &#x15F;ey.</p></div>
-    <div class="step" style="--c:#e3fbf4"><div class="big">&#x23F1;&#xFE0F;</div><h3>60 saniye</h3><p>Ne fazla ne eksik, tam bir dakika.</p></div>
-    <div class="step" style="--c:#ece6ff"><div class="big">&#x1F389;</div><h3>Bol e&#x11F;lence</h3><p>&#xD6;&#x11F;ren, g&#xFC;l, payla&#x15F;. Sonra bir sonrakine ge&#xE7;!</p></div>
+    <div class="step" style="--c:#ffe1ec"><div class="big"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M8 14c-1.2-1-2-2.5-2-4a6 6 0 1 1 12 0c0 1.5-.8 3-2 4l-1 2H9z"/></svg></div><h3>Bir konu</h3><p>Merak etti&#x11F;in, e&#x11F;lenceli ya da tuhaf bir &#x15F;ey.</p></div>
+    <div class="step" style="--c:#e3fbf4"><div class="big"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 5V2"/></svg></div><h3>60 saniye</h3><p>Ne fazla ne eksik, tam bir dakika.</p></div>
+    <div class="step" style="--c:#ece6ff"><div class="big"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v4m-2-2h4M19 14v5m-2.5-2.5h5M12 2l1.5 5.5L19 9l-5.5 1.5L12 16l-1.5-5.5L5 9l5.5-1.5z"/></svg></div><h3>Bol e&#x11F;lence</h3><p>&#xD6;&#x11F;ren, g&#xFC;l, payla&#x15F;. Sonra bir sonrakine ge&#xE7;!</p></div>
   </div>
 </section>
 
 <section id="takip">
   <div class="follow">
-    <h2>Ka&#xE7;&#x131;rma! &#x1F514;</h2>
+    <h2><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg> Ka&#231;&#305;rma!</h2>
     <p class="sub" style="margin-bottom:0">Yeni videolar geldik&#xE7;e ilk sen izle.</p>
     <div class="btns">
       <a class="btn yt" href="https://www.youtube.com/channel/UC7vC-phOq0wo9rFBayitj4w?sub_confirmation=1" target="_blank" rel="noopener">YouTube'da abone ol</a>
@@ -155,7 +247,7 @@
   </div>
 </section>
 
-<footer>&#xA9; <span id="yr"></span> birdakikadanevar &#xB7; Bir dakikada her &#x15F;ey &#x1F49B;</footer>
+<footer>&#xA9; <span id="yr"></span> birdakikadanevar &#xB7; Bir dakikada her &#x15F;ey.</footer>
 
 <script>
   /* =========================================================
@@ -164,10 +256,10 @@
      Bo\u015F b\u0131rak\u0131rsan kart "Yak\u0131nda" olarak g\u00F6r\u00FCn\u00FCr.
      ========================================================= */
   const videolar = [
-    { baslik: "\u0130lk video \u00E7ok yak\u0131nda!", etiket: "E\u011Flence", youtube: "", emoji: "\uD83C\uDFAC", renk: "#ffd23f" },
-    { baslik: "Bir dakikada bilim",     etiket: "Bilim",   youtube: "", emoji: "\uD83E\uDDEA", renk: "#3bceac" },
-    { baslik: "Bir dakikada tarih",     etiket: "Tarih",   youtube: "", emoji: "\uD83C\uDFDB\uFE0F", renk: "#ff8a3d" },
-    { baslik: "Bir dakikada tuhaf bilgiler", etiket: "Tuhaf ama ger\u00E7ek", youtube: "", emoji: "\uD83E\uDD2F", renk: "#ff4f8b" },
+    { baslik: "\u0130lk video \u00E7ok yak\u0131nda!", etiket: "E\u011Flence", youtube: "", icon: '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg>', renk: "#ffd23f" },
+    { baslik: "Bir dakikada bilim",     etiket: "Bilim",   youtube: "", icon: '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8"/></svg>', renk: "#3bceac" },
+    { baslik: "Bir dakikada tarih",     etiket: "Tarih",   youtube: "", icon: '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-8h6v8M3 7h18"/></svg>', renk: "#ff8a3d" },
+    { baslik: "Bir dakikada tuhaf bilgiler", etiket: "Tuhaf ama ger\u00E7ek", youtube: "", icon: '<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M8 14c-1.2-1-2-2.5-2-4a6 6 0 1 1 12 0c0 1.5-.8 3-2 4l-1 2H9z"/><path d="M19 3v3m-1.5-1.5h3M4 5v2m-1-1h2"/></svg>', renk: "#ff4f8b" },
   ];
 
   const grid = document.getElementById('grid');
@@ -176,7 +268,7 @@
     card.className = 'card';
     const frame = v.youtube
       ? `<div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/${v.youtube}" title="${v.baslik}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`
-      : `<div class="frame" style="--c:${v.renk}"><div class="emoji">${v.emoji}</div><div class="soon">Yak\u0131nda</div></div>`;
+      : `<div class="frame" style="--c:${v.renk}">${v.icon}<div class="soon">Yak\u0131nda</div></div>`;
     card.innerHTML = frame + `<div class="info"><h3>${v.baslik}</h3><span class="tag">${v.etiket}</span></div>`;
     grid.appendChild(card);
   });
@@ -193,6 +285,30 @@
   tick(); setInterval(tick, 1000);
 
   document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Scroll reveal: sections and cards enter smoothly as they come into view.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const revealItems = [
+      ...document.querySelectorAll('#videolar > h2, #videolar > .sub, #nasil > h2, #nasil > .sub, #takip .follow, footer'),
+      ...document.querySelectorAll('.card, .step')
+    ];
+    revealItems.forEach((el, index) => {
+      el.classList.add('reveal');
+      if (el.classList.contains('card') || el.classList.contains('step')) {
+        el.dataset.delay = String((index % 4) + 1);
+      }
+    });
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -45px 0px' });
+    revealItems.forEach(el => revealObserver.observe(el));
+  }
 </script>
 </body>
 </html>
