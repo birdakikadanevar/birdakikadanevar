@@ -81,6 +81,11 @@
 
   footer{text-align:center;padding:40px 20px;font-weight:600;opacity:.7}
 
+  .language-switch{display:flex;align-items:center;gap:4px;padding:4px;border:2px solid var(--ink);border-radius:999px;background:#fff;flex-shrink:0}
+  .lang-btn{border:0;background:transparent;color:var(--ink);font:700 .85rem 'Fredoka',sans-serif;padding:6px 10px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+  .lang-btn:hover{transform:translateY(-1px)}
+  .lang-btn.active{background:var(--purple);color:#fff}
+
   @media (max-width:760px){
     .hero{grid-template-columns:1fr;text-align:center;padding-top:40px}
     .hero p{margin-left:auto;margin-right:auto}
@@ -137,6 +142,10 @@
 <header>
   <nav class="nav">
     <a href="#" class="logo"><span>bir</span><span>dakikada</span><span>ne</span><span>var</span></a>
+    <div class="language-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn active" data-lang="tr" aria-pressed="true">TR</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+    </div>
     <ul>
       <li><a href="#videolar">Videolar</a></li>
       <li><a href="#nasil">Nas&#x131;l?</a></li>
@@ -224,6 +233,7 @@
     { baslik: "Bir dakikada tuhaf bilgiler", etiket: "Tuhaf ama ger\u00E7ek", youtube: "", emoji: "\uD83E\uDD2F", renk: "#ff4f8b" },
   ];
 
+  window.videolar = videolar;
   const grid = document.getElementById('grid');
   videolar.forEach(v => {
     const card = document.createElement('div');
@@ -327,6 +337,128 @@
     }, { threshold: 0.5 });
     document.querySelectorAll("main section, body > section, section[id]").forEach(section => observer.observe(section));
   }
+})();
+</script>
+
+
+<script>
+/* Türkçe / English dil desteği */
+(function () {
+  const translations = {
+    tr: {
+      title: 'Bir Dakikada Ne Var? | Kısa ve Eğlenceli Videolar',
+      description: 'Bilimden tarihe, eğlenceli ve şaşırtıcı konuları bir dakikada keşfet. Kısa videolarla her şeyi 1 dakikada öğren.',
+      navVideos: 'Videolar', navHow: 'Nasıl?', navFollow: 'Takip et',
+      heroTitle: 'Her şey <span class="hl">1 dakikada</span> anlatılır!',
+      heroText: 'Kısa, eğlenceli ve tam kıvamında videolar. Sıkılmaya vakit yok, saat çalışıyor ⏱️',
+      seconds: 'saniye', videosTitle: '🎬 Videolar', videosSub: 'Bir dakikalık eğlence, tek tıkla burada.',
+      howTitle: '🤔 Nasıl çalışıyor?', howSub: 'Formül basit:',
+      step1Title: 'Bir konu', step1Text: 'Merak ettiğin, eğlenceli ya da tuhaf bir şey.',
+      step2Title: '60 saniye', step2Text: 'Ne fazla ne eksik, tam bir dakika.',
+      step3Title: 'Bol eğlence', step3Text: 'Öğren, gül, paylaş. Sonra bir sonrakine geç!',
+      followTitle: 'Kaçırma! 🔔', followText: 'Yeni videolar geldikçe ilk sen izle.',
+      youtubeSubscribe: "YouTube'da abone ol", instagramFollow: "Instagram'da takip et",
+      cookieLabel: 'Çerez tercihleri', cookieTitle: 'Gizlilik tercihin',
+      cookieText: 'Site kullanımını anlamak ve iyileştirmek için Google Analytics ölçüm çerezlerini kullanabiliriz. İzin vermeden analitik başlatılmaz. Tercihini istediğin zaman değiştirebilirsin.',
+      accept: 'Analitiğe izin ver', reject: 'Reddet', soon: 'Yakında',
+      footer: 'birdakikadanevar · Bir dakikada her şey 💛',
+      video: [
+        ['İlk video çok yakında!', 'Eğlence'],
+        ['Bir dakikada bilim', 'Bilim'],
+        ['Bir dakikada tarih', 'Tarih'],
+        ['Bir dakikada tuhaf bilgiler', 'Tuhaf ama gerçek']
+      ]
+    },
+    en: {
+      title: 'What’s Up in a Minute? | Short & Fun Videos',
+      description: 'Discover fun and surprising topics, from science to history, in just one minute. Learn something new with short videos.',
+      navVideos: 'Videos', navHow: 'How it works', navFollow: 'Follow us',
+      heroTitle: 'Everything explained <span class="hl">in 1 minute</span>!',
+      heroText: 'Short, fun videos that hit just right. No time to get bored — the clock is ticking! ⏱️',
+      seconds: 'seconds', videosTitle: '🎬 Videos', videosSub: 'One minute of fun, just one click away.',
+      howTitle: '🤔 How does it work?', howSub: 'The formula is simple:',
+      step1Title: 'One topic', step1Text: 'Something curious, fun, or wonderfully weird.',
+      step2Title: '60 seconds', step2Text: 'Not too much, not too little — just one minute.',
+      step3Title: 'Loads of fun', step3Text: 'Learn, laugh, share. Then move on to the next one!',
+      followTitle: 'Don’t miss out! 🔔', followText: 'Be the first to watch when new videos arrive.',
+      youtubeSubscribe: 'Subscribe on YouTube', instagramFollow: 'Follow on Instagram',
+      cookieLabel: 'Cookie preferences', cookieTitle: 'Your privacy choices',
+      cookieText: 'We may use Google Analytics cookies to understand and improve how the site is used. Analytics will not start unless you give consent. You can change your choice at any time.',
+      accept: 'Allow analytics', reject: 'Decline', soon: 'Coming soon',
+      footer: 'birdakikadanevar · Everything in a minute 💛',
+      video: [
+        ['First video coming soon!', 'Entertainment'],
+        ['Science in a minute', 'Science'],
+        ['History in a minute', 'History'],
+        ['Weird facts in a minute', 'Weird but true']
+      ]
+    }
+  };
+
+  const $ = (selector) => document.querySelector(selector);
+  function setText(selector, value) { const el = $(selector); if (el) el.textContent = value; }
+  function applyLanguage(lang) {
+    const t = translations[lang] || translations.tr;
+    document.documentElement.lang = lang === 'en' ? 'en' : 'tr';
+    document.title = t.title;
+    const desc = $('meta[name="description"]'); if (desc) desc.content = t.description;
+    const ogTitle = $('meta[property="og:title"]'); if (ogTitle) ogTitle.content = t.title;
+    const ogDesc = $('meta[property="og:description"]'); if (ogDesc) ogDesc.content = t.description;
+    const twTitle = $('meta[name="twitter:title"]'); if (twTitle) twTitle.content = t.title;
+    const twDesc = $('meta[name="twitter:description"]'); if (twDesc) twDesc.content = t.description;
+
+    const navLinks = document.querySelectorAll('.nav ul a');
+    if (navLinks[0]) navLinks[0].textContent = t.navVideos;
+    if (navLinks[1]) navLinks[1].textContent = t.navHow;
+    if (navLinks[2]) navLinks[2].textContent = t.navFollow;
+    const heroTitle = $('.hero h1'); if (heroTitle) heroTitle.innerHTML = t.heroTitle;
+    setText('.hero > div:first-child > p', t.heroText);
+    setText('.timer .num small', t.seconds);
+    setText('#videolar h2', t.videosTitle); setText('#videolar .sub', t.videosSub);
+    setText('#nasil h2', t.howTitle); setText('#nasil .sub', t.howSub);
+    const steps = document.querySelectorAll('.how .step');
+    [[t.step1Title,t.step1Text],[t.step2Title,t.step2Text],[t.step3Title,t.step3Text]].forEach((v,i)=>{
+      if (steps[i]) { const h=steps[i].querySelector('h3'), p=steps[i].querySelector('p'); if(h)h.textContent=v[0]; if(p)p.textContent=v[1]; }
+    });
+    setText('.follow h2', t.followTitle); setText('.follow > p', t.followText);
+    const followLinks = document.querySelectorAll('.follow .btns a');
+    if (followLinks[0]) followLinks[0].textContent = t.youtubeSubscribe;
+    if (followLinks[1]) followLinks[1].textContent = t.instagramFollow;
+    const consent = $('#analytics-consent');
+    if (consent) {
+      consent.setAttribute('aria-label', t.cookieLabel);
+      const p = consent.querySelector('p');
+      if (p) p.innerHTML = '<strong>' + t.cookieTitle + '</strong><br>' + t.cookieText;
+    }
+    setText('#consent-accept', t.accept); setText('#consent-reject', t.reject);
+    const footer = $('footer'); if (footer) footer.innerHTML = '© <span id="yr">' + new Date().getFullYear() + '</span> ' + t.footer;
+
+    // Video kartlarını seçilen dile göre yeniden oluştur.
+    const grid = $('#grid');
+    if (grid && Array.isArray(t.video)) {
+      grid.innerHTML = '';
+      t.video.forEach((v, i) => {
+        const original = (window.videolar || [])[i] || {};
+        const card = document.createElement('div'); card.className = 'card';
+        const frame = original.youtube
+          ? '<div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(original.youtube) + '" title="' + v[0].replace(/"/g,'&quot;') + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>'
+          : '<div class="frame" style="--c:' + (original.renk || '#ffd23f') + '"><div class="emoji">' + (original.emoji || '🎬') + '</div><div class="soon">' + t.soon + '</div></div>';
+        card.innerHTML = frame + '<div class="info"><h3></h3><span class="tag"></span></div>';
+        card.querySelector('h3').textContent = v[0]; card.querySelector('.tag').textContent = v[1];
+        grid.appendChild(card);
+      });
+    }
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      const active = btn.dataset.lang === lang;
+      btn.classList.toggle('active', active); btn.setAttribute('aria-pressed', String(active));
+    });
+    try { localStorage.setItem('bdnv_language', lang); } catch (e) {}
+  }
+
+  document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => applyLanguage(btn.dataset.lang)));
+  let initial = 'tr';
+  try { const saved = localStorage.getItem('bdnv_language'); if (saved === 'en' || saved === 'tr') initial = saved; } catch (e) {}
+  applyLanguage(initial);
 })();
 </script>
 
